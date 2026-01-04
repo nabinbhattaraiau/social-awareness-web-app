@@ -1,0 +1,244 @@
+/* CommentSection.css */
+/* Styles for Instagram-like comment section */
+
+.comment-section {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  max-width: 600px;
+}
+
+.comment-section h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #262626;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Comment Form */
+.comment-form {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #efefef;
+}
+
+.comment-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.comment-form textarea:focus {
+  outline: none;
+  border-color: #0095f6;
+  box-shadow: 0 0 0 3px rgba(0, 149, 246, 0.1);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.form-actions button {
+  padding: 8px 20px;
+  background: #0095f6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.form-actions button:hover:not(:disabled) {
+  background: #0080d8;
+}
+
+.form-actions button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.char-count {
+  font-size: 12px;
+  color: #999;
+}
+
+/* Login Prompt */
+.login-prompt {
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+  padding: 15px 0;
+}
+
+/* Comments List */
+.comments-list {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.no-comments {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+/* Comment Item */
+.comment-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #efefef;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.comment-header strong {
+  color: #262626;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.comment-date {
+  color: #999;
+  font-size: 12px;
+}
+
+.comment-text {
+  color: #262626;
+  font-size: 14px;
+  margin: 8px 0;
+  word-wrap: break-word;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-small {
+  background: none;
+  border: none;
+  color: #0095f6;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-small:hover {
+  text-decoration: underline;
+}
+
+.btn-small.btn-danger {
+  color: #ed4956;
+}
+
+/* Comment Edit */
+.comment-edit {
+  margin: 10px 0;
+}
+
+.comment-edit textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.comment-edit textarea:focus {
+  outline: none;
+  border-color: #0095f6;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.edit-actions button {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-save {
+  background: #0095f6;
+  color: white;
+}
+
+.btn-save:hover {
+  background: #0080d8;
+}
+
+.btn-cancel {
+  background: #efefef;
+  color: #262626;
+}
+
+.btn-cancel:hover {
+  background: #dbdbdb;
+}
+
+/* Error Message */
+.error-message {
+  background: #fff5f5;
+  color: #ed4956;
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .comment-section {
+    padding: 15px;
+  }
+
+  .comment-section h3 {
+    font-size: 16px;
+  }
+
+  .comment-form textarea {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .char-count {
+    margin-top: 8px;
+  }
+}

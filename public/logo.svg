@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600" height="200" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Social Awareness logo">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066ff"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff9a3c"/>
+      <stop offset="100%" stop-color="#ff5a6a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circle emblem -->
+  <g transform="translate(80,20)">
+    <circle cx="60" cy="60" r="60" fill="url(#g1)" opacity="0.95" />
+    <g transform="translate(40,20) scale(0.7)">
+      <path d="M30 2 L38 22 L56 28 L40 38 L44 56 L30 46 L16 56 L20 38 L4 28 L22 22 Z" fill="#fff" opacity="0.92" />
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(180,100)">
+    <text x="0" y="-6" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="36" fill="#ffffff">Social</text>
+    <text x="0" y="36" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="36" fill="url(#g2)">Awareness</text>
+    <path d="M0 48 C40 32, 90 28, 140 40" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.15"/>
+  </g>
+
+  <!-- Optional tagline small -->
+  <text x="180" y="175" font-family="Inter, Arial, sans-serif" font-size="12" fill="#cfeeff">Social Awareness Management</text>
+</svg>

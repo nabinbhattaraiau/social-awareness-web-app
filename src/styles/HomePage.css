@@ -1,0 +1,365 @@
+/* HomePage Styles - Modern Animated UI with Dark Mode */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary-blue: #0066ff;
+  --primary-cyan: #00d4ff;
+  --text-light: #1a1a1a;
+  --text-secondary: #666;
+  --bg-dark: #0a1428;
+  --bg-dark-alt: #1a3a52;
+}
+
+[data-theme='dark'],
+.dark-mode {
+  --text-light: #f5f5f5;
+  --text-secondary: #b0b0b0;
+  --bg-dark: #0f1419;
+  --bg-dark-alt: #1a1f2e;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1428 0%, #1a3a52 50%, #0d47a1 100%);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+.home-page.dark-mode {
+  background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 50%, #1a2942 100%);
+}
+
+.home-page::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.home-page::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  bottom: -50px;
+  left: -50px;
+  pointer-events: none;
+}
+
+.navbar {
+  background: linear-gradient(135deg, rgba(10, 20, 40, 0.8) 0%, rgba(26, 58, 82, 0.8) 100%);
+  color: white;
+  padding: 20px 0;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: fadeInDown 0.6s ease-out;
+  transition: all 0.4s ease;
+}
+
+[data-theme='dark'] .navbar,
+.dark-mode .navbar {
+  background: linear-gradient(135deg, rgba(15, 20, 25, 0.9) 0%, rgba(26, 31, 46, 0.9) 100%);
+}
+
+.navbar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00d4ff, #0066ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.theme-toggle-button {
+  padding: 10px 14px;
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+  border: 1.5px solid rgba(0, 212, 255, 0.4);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+}
+
+.theme-toggle-button:hover {
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.3) 0%, rgba(0, 212, 255, 0.3) 100%);
+  border-color: rgba(0, 212, 255, 0.6);
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
+}
+
+.theme-toggle-button:active {
+  transform: scale(0.98);
+}
+
+.admin-button {
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  border: none;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+  background: linear-gradient(135deg, #a855f7, #d946ef);
+}
+
+.admin-button:active {
+  transform: translateY(0);
+}
+
+.logout-button {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.logout-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+}
+
+.logout-button:active {
+  transform: translateY(0);
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 250, 255, 0.95) 100%);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  margin-bottom: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: fadeInUp 0.6s ease-out;
+  transition: all 0.4s ease;
+}
+
+[data-theme='dark'] .welcome-card,
+.dark-mode .welcome-card {
+  background: linear-gradient(135deg, rgba(15, 20, 25, 0.98) 0%, rgba(26, 31, 46, 0.98) 100%);
+  border-color: rgba(0, 102, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 102, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.welcome-card h2 {
+  color: #0a1428;
+  margin-top: 0;
+  font-size: 32px;
+  margin-bottom: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0066ff, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+[data-theme='dark'] .welcome-card h2,
+.dark-mode .welcome-card h2 {
+  color: #f5f5f5;
+}
+
+.user-info {
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+  padding: 18px 20px;
+  border-radius: 14px;
+  border-left: 4px solid #0066ff;
+  border: 1px solid rgba(0, 102, 255, 0.3);
+  margin-bottom: 28px;
+  backdrop-filter: blur(10px);
+  animation: fadeInUp 0.6s ease-out 0.1s both;
+  transition: all 0.4s ease;
+}
+
+[data-theme='dark'] .user-info,
+.dark-mode .user-info {
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.15) 0%, rgba(0, 212, 255, 0.15) 100%);
+  border-color: rgba(0, 102, 255, 0.4);
+}
+
+.user-info p {
+  margin: 10px 0;
+  color: #0a1428;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+[data-theme='dark'] .user-info p,
+.dark-mode .user-info p {
+  color: #f5f5f5;
+}
+
+.user-info strong {
+  color: #0066ff;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .user-info strong,
+.dark-mode .user-info strong {
+  color: #4da6ff;
+}
+
+.prototype-content {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 2px solid rgba(0, 102, 255, 0.2);
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.prototype-content h3 {
+  color: #0a1428;
+  margin-top: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #0066ff;
+}
+
+[data-theme='dark'] .prototype-content h3,
+.dark-mode .prototype-content h3 {
+  color: #4da6ff;
+}
+
+.prototype-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prototype-content li {
+  padding: 12px 16px;
+  color: #495057;
+  font-size: 14px;
+  font-weight: 500;
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+  border-radius: 10px;
+  border-left: 3px solid #0066ff;
+  transition: all 0.3s ease;
+}
+
+.prototype-content li:hover {
+  transform: translateX(8px);
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+  border-left-color: #00d4ff;
+}
+
+.campaigns-section {
+  margin-top: 40px;
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.page-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 768px) {
+  .welcome-card {
+    padding: 24px;
+  }
+
+  .welcome-card h2 {
+    font-size: 24px;
+  }
+
+  .navbar-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .navbar-title {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,118 @@
+/* Global Application Styles - Modern Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #0a1428 0%, #1a3a52 50%, #0d47a1 100%);
+  color: #333;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.App {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 20, 40, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #0066ff, #00d4ff);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #0050cc, #00a8ff);
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Input reset */
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* Link styling */
+a {
+  color: #0066ff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: #00d4ff;
+}
+
+/* Responsive design breakpoints */
+@media (max-width: 768px) {
+  .navbar-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navbar-title {
+    font-size: 18px;
+  }
+
+  .login-form-container {
+    margin: 20px;
+  }
+}
+
+/* Logo styling */
+.app-logo {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+
+/* Larger logo for auth pages */
+.login-form-container .app-logo,
+.registration-form-container .app-logo {
+  height: 82px;
+  margin: 0 auto 18px auto;
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .app-logo { height: 48px; }
+  .login-form-container .app-logo, .registration-form-container .app-logo { height: 64px; }
+}
+
