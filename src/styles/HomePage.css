@@ -363,3 +363,44 @@
     font-size: 20px;
   }
 }
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 12px 0;
+  }
+
+  .navbar-content {
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .navbar-actions {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .admin-button,
+  .logout-button,
+  .theme-toggle-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .main-content {
+    padding: 20px 14px;
+  }
+
+  .welcome-card {
+    padding: 20px;
+  }
+
+  .campaigns-top {
+    justify-content: stretch;
+  }
+
+  .create-campaign-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

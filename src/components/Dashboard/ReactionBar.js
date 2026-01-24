@@ -1,9 +1,4 @@
-/**
- * ReactionBar Component
- * Displays reactions/likes for a campaign with Instagram-like emoji reactions
- */
-
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import {
   fetchReactionSummary,
@@ -18,76 +13,111 @@ const REACTION_TYPES = {
   wow: '😮',
   sad: '😢',
   angry: '😠',
+  dislike: '👎',
 };
 
 function ReactionBar({ campaignId, onReactionChange }) {
-  const { auth } = useAuth();
+  const { authToken, user } = useAuth();
   const [reactionSummary, setReactionSummary] = useState({
     like: 0,
     love: 0,
     wow: 0,
     sad: 0,
     angry: 0,
+    dislike: 0,
     total: 0,
   });
+  const [reactions, setReactions] = useState([]); // Store full reaction list with users
   const [userReaction, setUserReaction] = useState(null);
   const [showReactionMenu, setShowReactionMenu] = useState(false);
+  const [showReactionDetails, setShowReactionDetails] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Load reaction summary when component mounts
-  useEffect(() => {
-    loadReactionSummary();
-  }, [campaignId]);
-
-  const loadReactionSummary = async () => {
+  const loadReactionSummary = useCallback(async () => {
     try {
       setIsLoading(true);
       const response = await fetchReactionSummary(campaignId);
-      setReactionSummary(response.data);
+      setReactionSummary(response.data.summary || response.data);
+      setReactions(response.data.reactions || []);
+      
+      if (user && response.data.reactions) {
+        const userReact = response.data.reactions.find(r => r.userId === user.id);
+        if (userReact) {
+          setUserReaction(userReact.reactionType);
+        } else {
+          setUserReaction(null);
+        }
+      }
     } catch (err) {
       console.error('Failed to load reaction summary:', err);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [campaignId, user]);
+
+  useEffect(() => {
+    loadReactionSummary();
+  }, [loadReactionSummary]);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (showReactionDetails && !event.target.closest('.reaction-summary')) {
+        setShowReactionDetails(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showReactionDetails]);
 
   const handleReaction = async (reactionType) => {
-    if (!auth?.token) {
+    if (!authToken) {
       setError('Please login to react');
       return;
     }
 
     try {
       setError(null);
+      const oldReaction = userReaction;
+      const oldSummary = { ...reactionSummary };
 
-      // If clicking the same reaction, remove it
+      // Optimistic update
       if (userReaction === reactionType) {
-        await removeReaction(campaignId, auth.token);
+        // Removing reaction
         setUserReaction(null);
         setReactionSummary((prev) => ({
           ...prev,
           [reactionType]: Math.max(0, prev[reactionType] - 1),
           total: Math.max(0, prev.total - 1),
         }));
+        
+        try {
+          await removeReaction(campaignId, authToken);
+        } catch (err) {
+          // Revert on error
+          setUserReaction(oldReaction);
+          setReactionSummary(oldSummary);
+          throw err;
+        }
       } else {
-        // Add or change reaction
-        const oldReaction = userReaction;
-        await addReaction(campaignId, reactionType, auth.token);
-
+        // Adding or changing reaction
+        setUserReaction(reactionType);
         setReactionSummary((prev) => ({
           ...prev,
           [reactionType]: prev[reactionType] + 1,
           ...(oldReaction && { [oldReaction]: Math.max(0, prev[oldReaction] - 1) }),
-          total:
-            oldReaction === reactionType
-              ? prev.total
-              : oldReaction
-              ? prev.total
-              : prev.total + 1,
+          total: oldReaction ? prev.total : prev.total + 1,
         }));
-
-        setUserReaction(reactionType);
+        
+        try {
+          await addReaction(campaignId, reactionType, authToken);
+        } catch (err) {
+          // Revert on error
+          setUserReaction(oldReaction);
+          setReactionSummary(oldSummary);
+          throw err;
+        }
       }
 
       setShowReactionMenu(false);
@@ -96,6 +126,7 @@ function ReactionBar({ campaignId, onReactionChange }) {
       }
     } catch (err) {
       setError(err.message || 'Failed to update reaction');
+      console.error('Reaction update error:', err);
     }
   };
 
@@ -106,11 +137,40 @@ function ReactionBar({ campaignId, onReactionChange }) {
           <div className="reaction-counts">
             {Object.entries(REACTION_TYPES).map(([type, emoji]) =>
               reactionSummary[type] > 0 ? (
-                <span key={type} className="reaction-badge" title={type}>
+                <span 
+                  key={type} 
+                  className="reaction-badge" 
+                  title={`${reactionSummary[type]} ${type} reaction(s)`}
+                  onClick={() => setShowReactionDetails(!showReactionDetails)}
+                  style={{ cursor: 'pointer' }}
+                >
                   {emoji} {reactionSummary[type]}
                 </span>
               ) : null
             )}
+          </div>
+        )}
+        
+        {showReactionDetails && reactions.length > 0 && (
+          <div className="reaction-details-modal">
+            <div className="reaction-details-header">
+              <h4>Reactions</h4>
+              <button 
+                className="close-button"
+                onClick={() => setShowReactionDetails(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="reaction-details-list">
+              {reactions.map((reaction) => (
+                <div key={reaction.id} className="reaction-detail-item">
+                  <span className="reaction-emoji">{REACTION_TYPES[reaction.reactionType]}</span>
+                  <span className="reaction-user-name">{reaction.User?.name || 'Anonymous'}</span>
+                  <span className="reaction-type-label">{reaction.reactionType}</span>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>
@@ -126,7 +186,7 @@ function ReactionBar({ campaignId, onReactionChange }) {
             {userReaction ? REACTION_TYPES[userReaction] : '👍'} React
           </button>
 
-          {showReactionMenu && auth?.token && (
+          {showReactionMenu && authToken && (
             <div className="reaction-menu">
               {Object.entries(REACTION_TYPES).map(([type, emoji]) => (
                 <button
@@ -143,7 +203,7 @@ function ReactionBar({ campaignId, onReactionChange }) {
           )}
         </div>
 
-        {!auth?.token && (
+        {!authToken && (
           <p className="login-prompt">Login to react to this campaign</p>
         )}
 

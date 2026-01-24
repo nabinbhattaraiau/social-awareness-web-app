@@ -1,8 +1,3 @@
-/**
- * Campaign Model
- * Defines Campaign schema for marketing campaigns
- */
-
 import { DataTypes } from 'sequelize';
 import sequelize from '../config/database.js';
 

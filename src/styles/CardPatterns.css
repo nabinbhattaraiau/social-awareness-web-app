@@ -1,0 +1,278 @@
+/* Shared card and header tab styling for campaign/business UIs */
+
+.header-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-tabs__tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  background: #f4f7f6;
+  border-radius: 999px;
+}
+
+.header-tabs__tab {
+  border: none;
+  background: transparent;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #0f4f4f;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header-tabs__tab--active {
+  background: #0fb8ad;
+  color: #ffffff;
+  box-shadow: 0 6px 12px rgba(15, 184, 173, 0.25);
+}
+
+.header-tabs__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.header-tabs__action-btn {
+  border: none;
+  background: #0fb8ad;
+  color: #ffffff;
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 4px 10px rgba(15, 184, 173, 0.25);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card-shell {
+  background: #ffffff;
+  border: 1px solid #e4e8eb;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-shell__image {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: #f2f6f8;
+}
+
+.card-shell__body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.card-shell__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f2633;
+  margin: 0;
+}
+
+.card-shell__meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: #4a6572;
+}
+
+.card-shell__desc {
+  font-size: 0.95rem;
+  color: #4a6572;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: #e7f7f5;
+  color: #0f4f4f;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.card-shell__actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.card-shell__btn {
+  border: 1px solid #0fb8ad;
+  background: #0fb8ad;
+  color: #ffffff;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.card-shell__btn--ghost {
+  background: #ffffff;
+  color: #0fb8ad;
+}
+
+.card-shell__footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #6b7b83;
+}
+
+.form-card {
+  background: #ffffff;
+  border: 1px solid #e4e8eb;
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  display: grid;
+  gap: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-grid.two-col {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-weight: 600;
+  color: #0f2633;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  border: 1px solid #d8dee3;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.radio-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.helper-text {
+  font-size: 0.85rem;
+  color: #6b7b83;
+}
+
+.form-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  border: 1px solid #0fb8ad;
+  color: #0fb8ad;
+  background: #ffffff;
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn {
+  border: none;
+  background: #0fb8ad;
+  color: #ffffff;
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(15, 184, 173, 0.25);
+}
+
+.error-banner {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: #fff1f0;
+  border: 1px solid #f5c2c0;
+  color: #a23a3a;
+  font-weight: 600;
+}
+
+.success-banner {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: #ebf9f6;
+  border: 1px solid #b9e6dc;
+  color: #0f4f4f;
+  font-weight: 600;
+}
+
+.image-upload {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.image-upload__preview {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e4e8eb;
+}
+
+@media (max-width: 640px) {
+  .header-tabs__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .form-actions-row {
+    justify-content: stretch;
+  }
+}

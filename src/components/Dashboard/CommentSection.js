@@ -1,10 +1,4 @@
-/**
- * CommentSection Component
- * Displays comments for a campaign with ability to add, edit, and delete comments
- * Instagram-like functionality
- */
-
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import {
   fetchCommentsByCampaign,
@@ -15,7 +9,7 @@ import {
 import '../../styles/CommentSection.css';
 
 function CommentSection({ campaignId }) {
-  const { auth } = useAuth();
+  const { authToken, user } = useAuth();
   const [comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState('');
   const [editingId, setEditingId] = useState(null);
@@ -23,12 +17,7 @@ function CommentSection({ campaignId }) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Load comments when component mounts
-  useEffect(() => {
-    loadComments();
-  }, [campaignId]);
-
-  const loadComments = async () => {
+  const loadComments = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -40,7 +29,11 @@ function CommentSection({ campaignId }) {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [campaignId]);
+
+  useEffect(() => {
+    loadComments();
+  }, [loadComments]);
 
   const handleAddComment = async (e) => {
     e.preventDefault();
@@ -50,14 +43,14 @@ function CommentSection({ campaignId }) {
       return;
     }
 
-    if (!auth?.token) {
+    if (!authToken) {
       setError('Please login to comment');
       return;
     }
 
     try {
       setError(null);
-      const response = await createComment(campaignId, newComment, auth.token);
+      const response = await createComment(campaignId, newComment, authToken);
       setComments([response.data, ...comments]);
       setNewComment('');
     } catch (err) {
@@ -73,7 +66,7 @@ function CommentSection({ campaignId }) {
 
     try {
       setError(null);
-      const response = await updateComment(commentId, editingText, auth.token);
+      const response = await updateComment(commentId, editingText, authToken);
       setComments(
         comments.map((c) => (c.id === commentId ? response.data : c))
       );
@@ -89,7 +82,7 @@ function CommentSection({ campaignId }) {
 
     try {
       setError(null);
-      await deleteComment(commentId, auth.token);
+      await deleteComment(commentId, authToken);
       setComments(comments.filter((c) => c.id !== commentId));
     } catch (err) {
       setError(err.message || 'Failed to delete comment');
@@ -97,7 +90,7 @@ function CommentSection({ campaignId }) {
   };
 
   const canDeleteComment = (comment) => {
-    return auth?.user?.id === comment.userId || auth?.user?.role === 'admin';
+    return user?.id === comment.userId || user?.role === 'admin';
   };
 
   return (
@@ -106,7 +99,7 @@ function CommentSection({ campaignId }) {
 
       {error && <div className="error-message">{error}</div>}
 
-      {auth?.token ? (
+      {authToken ? (
         <form onSubmit={handleAddComment} className="comment-form">
           <textarea
             value={newComment}

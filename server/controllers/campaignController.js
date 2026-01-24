@@ -1,19 +1,9 @@
-/**
- * Campaign Controller
- * Handles all campaign CRUD operations
- */
-
 import { validationResult } from 'express-validator';
 import { Campaign, User } from '../models/index.js';
 
-/**
- * Get all campaigns for current user
- * GET /api/campaigns
- */
 export const getCampaigns = async (req, res) => {
   try {
     let where = {};
-    // Admins can see all campaigns
     if (req.user.role !== 'admin') {
       where.userId = req.user.id;
     }
@@ -44,10 +34,6 @@ export const getCampaigns = async (req, res) => {
   }
 };
 
-/**
- * Get single campaign by ID
- * GET /api/campaigns/:id
- */
 export const getCampaignById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -68,7 +54,6 @@ export const getCampaignById = async (req, res) => {
       });
     }
 
-    // Allow admin to access any campaign; otherwise ensure ownership
     if (req.user.role !== 'admin' && campaign.userId !== req.user.id) {
       return res.status(403).json({ success: false, message: 'Unauthorized to access this campaign' });
     }
@@ -87,13 +72,8 @@ export const getCampaignById = async (req, res) => {
   }
 };
 
-/**
- * Create new campaign
- * POST /api/campaigns
- */
 export const createCampaign = async (req, res) => {
   try {
-    // Check validation errors
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).json({
@@ -103,7 +83,6 @@ export const createCampaign = async (req, res) => {
     }
 
     const { name, description, status, startDate, endDate, budget } = req.body;
-    // New campaigns by non-admins require approval
     const isApproved = req.user.role === 'admin';
 
     const campaign = await Campaign.create({ userId: req.user.id, name, description, status, startDate, endDate, budget, isApproved });
@@ -132,13 +111,8 @@ export const createCampaign = async (req, res) => {
   }
 };
 
-/**
- * Update campaign
- * PUT /api/campaigns/:id
- */
 export const updateCampaign = async (req, res) => {
   try {
-    // Check validation errors
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).json({
@@ -159,12 +133,10 @@ export const updateCampaign = async (req, res) => {
       });
     }
 
-    // Allow admin to update any campaign; otherwise ensure ownership
     if (req.user.role !== 'admin' && campaign.userId !== req.user.id) {
       return res.status(403).json({ success: false, message: 'Unauthorized to update this campaign' });
     }
 
-    // Non-admin updates should reset approval
     const updateValues = {
       name: name || campaign.name,
       description: description !== undefined ? description : campaign.description,
@@ -201,13 +173,17 @@ export const updateCampaign = async (req, res) => {
   }
 };
 
-/**
- * Delete campaign
- * DELETE /api/campaigns/:id
- */
 export const deleteCampaign = async (req, res) => {
   try {
     const { id } = req.params;
+
+    // Only admins can delete campaigns
+    if (req.user.role !== 'admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'Unauthorized: Only admins can delete campaigns',
+      });
+    }
 
     const campaign = await Campaign.findByPk(id);
 
@@ -216,11 +192,6 @@ export const deleteCampaign = async (req, res) => {
         success: false,
         message: 'Campaign not found',
       });
-    }
-
-    // Allow admin to delete any campaign; otherwise ensure ownership
-    if (req.user.role !== 'admin' && campaign.userId !== req.user.id) {
-      return res.status(403).json({ success: false, message: 'Unauthorized to delete this campaign' });
     }
 
     await campaign.destroy();

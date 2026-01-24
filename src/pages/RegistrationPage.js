@@ -1,15 +1,5 @@
-/**
- * Registration Page
- * Handles user registration for new accounts
- * 
- * Demonstrates:
- * - Using AuthContext to access register function
- * - Passing state and callbacks to child components (RegistrationForm)
- * - Navigation using useNavigate hook after successful registration
- */
-
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import RegistrationForm from '../components/Auth/RegistrationForm';
 

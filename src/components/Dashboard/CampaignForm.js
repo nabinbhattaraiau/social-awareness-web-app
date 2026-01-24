@@ -103,8 +103,18 @@ function CampaignForm({ onCreated }) {
       </div>
 
       <div className="form-actions">
-        <button type="submit" disabled={isSubmitting} className="btn btn-primary">
-          {isSubmitting ? 'Creating...' : 'Create Campaign'}
+        <button type="submit" disabled={isSubmitting} className="btn btn-primary btn-with-icon">
+          {isSubmitting ? (
+            <>
+              <span className="btn-icon" aria-hidden="true">⏳</span>
+              <span>Creating...</span>
+            </>
+          ) : (
+            <>
+              <span className="btn-icon" aria-hidden="true">🚀</span>
+              <span>Create Campaign</span>
+            </>
+          )}
         </button>
       </div>
     </form>

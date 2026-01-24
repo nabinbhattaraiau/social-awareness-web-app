@@ -195,7 +195,7 @@ Before moving to Final App, consider:
 ## Contact & Questions
 
 - Backend Integration: Coordinate with database developer
-- Design/UX: Reference copilot-instructions.md
+- Design/UX: Follow modern card-based patterns (see CardPatterns.css)
 - Architecture: Document decisions in code comments
 
 ## Useful Links

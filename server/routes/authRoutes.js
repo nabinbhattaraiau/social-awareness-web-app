@@ -8,7 +8,7 @@
 import express from 'express';
 import { body } from 'express-validator';
 import { register, login, getProfile } from '../controllers/authController.js';
-import { authMiddleware } from '../middleware/auth.js';
+import { authenticate } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -49,6 +49,6 @@ router.post(
 /**
  * Get current user profile (protected)
  */
-router.get('/profile', authMiddleware, getProfile);
+router.get('/profile', authenticate, getProfile);
 
 export default router;

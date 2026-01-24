@@ -1,13 +1,5 @@
-/**
- * Reaction Service
- * API calls for reaction/like operations
- */
-
 import { API_BASE_URL } from '../config/api.js';
 
-/**
- * Get all reactions for a campaign
- */
 export const fetchReactionsByCampaign = async (campaignId) => {
   try {
     const response = await fetch(
@@ -24,9 +16,6 @@ export const fetchReactionsByCampaign = async (campaignId) => {
   }
 };
 
-/**
- * Get reaction summary for a campaign
- */
 export const fetchReactionSummary = async (campaignId) => {
   try {
     const response = await fetch(
@@ -43,9 +32,6 @@ export const fetchReactionSummary = async (campaignId) => {
   }
 };
 
-/**
- * Add or update a reaction
- */
 export const addReaction = async (campaignId, reactionType, token) => {
   try {
     const response = await fetch(`${API_BASE_URL}/reactions`, {
@@ -73,9 +59,6 @@ export const addReaction = async (campaignId, reactionType, token) => {
   }
 };
 
-/**
- * Remove a reaction
- */
 export const removeReaction = async (campaignId, token) => {
   try {
     const response = await fetch(`${API_BASE_URL}/reactions/${campaignId}`, {

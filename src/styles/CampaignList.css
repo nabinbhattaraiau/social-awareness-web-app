@@ -210,10 +210,12 @@
 .campaign-actions {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .btn-view,
-.btn-edit {
+.btn-edit,
+.btn-delete {
   flex: 1;
   padding: 10px 14px;
   border: none;
@@ -257,6 +259,27 @@
 
 .btn-edit:active {
   transform: translateY(0);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.btn-delete:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.5);
+  background: linear-gradient(135deg, #c82333, #bd2130);
+}
+
+.btn-delete:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .campaigns-empty {
@@ -415,23 +438,45 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .campaigns-container {
-    padding: 20px;
+    padding: 18px;
   }
 
   .campaigns-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .campaign-card {
-    padding: 20px;
+    padding: 18px;
+  }
+
+  .campaign-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-view,
+  .btn-edit {
+    width: auto;
+    flex: 1 1 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .campaigns-container {
+    padding: 14px;
+  }
+
+  .campaign-card {
+    padding: 16px;
   }
 
   .campaign-actions {
     flex-direction: column;
   }
 
-  .btn-view,
-  .btn-edit {
+  .campaign-actions button {
     width: 100%;
   }
 }

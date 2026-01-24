@@ -1,11 +1,3 @@
-/**
- * ProtectedRoute Component
- * Wraps routes that require authentication
- * Redirects unauthenticated users to login page
- * 
- * Usage: <ProtectedRoute component={Dashboard} />
- */
-
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';

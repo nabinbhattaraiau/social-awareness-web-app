@@ -1,37 +1,51 @@
 /**
- * Authentication Context
- * Provides global authentication state and methods to all components
- * This follows React Context API pattern for avoiding prop drilling
+ * AuthContext - Global authentication state management using React Context API
+ * 
+ * This context provides authentication state and methods to all components
+ * in the application without prop drilling. It manages:
+ * - User authentication status
+ * - User profile data
+ * - Auth tokens (stored in localStorage for persistence)
+ * - Login/logout/register operations
+ * 
+ * Usage: Import and use the useAuth() hook in any component
+ * Example: const { user, login, logout, isAuthenticated } = useAuth();
  */
-
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { loginUser, registerUser, getUserProfile } from '../services/authService';
 
-// Create the context object
+// Create context with null as default value
 const AuthContext = createContext(null);
 
 /**
- * AuthProvider Component
- * Wraps the app and provides authentication state to all child components
+ * AuthProvider - Context provider component that wraps the app
  * 
- * @param {Object} props - Component props
- * @param {React.ReactNode} props.children - Child components
+ * @param {Object} props
+ * @param {React.ReactNode} props.children - Child components that will have access to auth context
  */
 export function AuthProvider({ children }) {
-  // State management
+  // Authentication state
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(null); // User profile data (id, name, email, role)
   const [authToken, setAuthToken] = useState(localStorage.getItem('authToken') || null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true); // Loading state for async operations
+  const [error, setError] = useState(null); // Error messages from auth operations
 
   /**
-   * Login function
-   * Calls backend API to authenticate user and stores token
+   * login - Authenticates user with email and password
    * 
-   * @param {string} email - User email
-   * @param {string} password - User password
-   * @returns {Promise<boolean>} - Success status
+   * On success:
+   * - Stores JWT token in localStorage for persistence across sessions
+   * - Updates auth state (user, token, isAuthenticated)
+   * - Returns true to indicate success
+   * 
+   * On failure:
+   * - Sets error message
+   * - Returns false
+   * 
+   * @param {string} email - User's email address
+   * @param {string} password - User's password
+   * @returns {Promise<boolean>} True if login successful, false otherwise
    */
   const login = useCallback(async (email, password) => {
     setIsLoading(true);
@@ -41,14 +55,11 @@ export function AuthProvider({ children }) {
       const response = await loginUser(email, password);
       
       if (response.success) {
-        // Store token in localStorage
+        // Store token in localStorage for persistence
         localStorage.setItem('authToken', response.token);
-        
-        // Update state
         setAuthToken(response.token);
         setUser(response.user);
         setIsAuthenticated(true);
-        
         return true;
       } else {
         throw new Error(response.message || 'Login failed');
@@ -63,13 +74,14 @@ export function AuthProvider({ children }) {
   }, []);
 
   /**
-   * Register function
-   * Creates a new user account
+   * register - Creates a new user account
    * 
-   * @param {string} name - User full name
-   * @param {string} email - User email
-   * @param {string} password - User password
-   * @returns {Promise<boolean>} - Success status
+   * Automatically logs in the user after successful registration
+   * 
+   * @param {string} name - User's full name
+   * @param {string} email - User's email address
+   * @param {string} password - User's password
+   * @returns {Promise<boolean>} True if registration successful, false otherwise
    */
   const register = useCallback(async (name, email, password) => {
     setIsLoading(true);
@@ -79,14 +91,11 @@ export function AuthProvider({ children }) {
       const response = await registerUser(name, email, password);
       
       if (response.success) {
-        // Store token in localStorage
+        // Auto-login after registration
         localStorage.setItem('authToken', response.token);
-        
-        // Update state
         setAuthToken(response.token);
         setUser(response.user);
         setIsAuthenticated(true);
-        
         return true;
       } else {
         throw new Error(response.message || 'Registration failed');
@@ -101,8 +110,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   /**
-   * Logout function
-   * Clears auth token and user data
+   * logout - Clears authentication state and removes stored token
+   * 
+   * This function:
+   * - Removes token from localStorage
+   * - Resets all auth state to initial values
+   * - Should trigger redirect to login page (handled by ProtectedRoute)
    */
   const logout = useCallback(() => {
     localStorage.removeItem('authToken');
@@ -113,20 +126,48 @@ export function AuthProvider({ children }) {
   }, []);
 
   /**
-   * Check authentication status on app load
-   * TODO: Call backend to validate token when available
+   * checkAuth - Verifies authentication status on app load
+   * 
+   * This function runs when the app first loads to check if there's
+   * a valid auth token in localStorage. If found, it verifies the token
+   * with the backend and restores the user's session.
+   * 
+   * This enables persistent login - users stay logged in across browser sessions.
    */
-  const checkAuth = useCallback(() => {
+  const checkAuth = useCallback(async () => {
     const token = localStorage.getItem('authToken');
     if (token) {
-      // TODO: Verify token with backend
-      // For now, just restore from localStorage
-      setAuthToken(token);
-      setIsAuthenticated(true);
+      try {
+        setIsLoading(true);
+        // Verify token is still valid by fetching user profile
+        const response = await getUserProfile(token);
+        if (response.success) {
+          setAuthToken(token);
+          setUser(response.user);
+          setIsAuthenticated(true);
+        } else {
+          // Token invalid or expired - clear storage
+          localStorage.removeItem('authToken');
+          setAuthToken(null);
+          setUser(null);
+          setIsAuthenticated(false);
+        }
+      } catch (err) {
+        console.error('Token verification failed:', err);
+        // Clear invalid token
+        localStorage.removeItem('authToken');
+        setAuthToken(null);
+        setUser(null);
+        setIsAuthenticated(false);
+      } finally {
+        setIsLoading(false);
+      }
+    } else {
+      // No token found - user not logged in
+      setIsLoading(false);
     }
   }, []);
 
-  // Prepare context value
   const value = {
     isAuthenticated,
     user,
@@ -142,14 +183,6 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-/**
- * useAuth Hook
- * Custom hook to access authentication context
- * Usage: const { isAuthenticated, user, login, logout } = useAuth();
- * 
- * @returns {Object} - Auth context value
- * @throws {Error} - If used outside AuthProvider
- */
 export function useAuth() {
   const context = useContext(AuthContext);
   

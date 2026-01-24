@@ -83,9 +83,9 @@ router.put(
 );
 
 /**
- * Delete campaign
+ * Delete campaign (admin only)
  */
-router.delete('/:id', deleteCampaign);
+router.delete('/:id', isAdmin, deleteCampaign);
 
 /**
  * Approve campaign (admin only)

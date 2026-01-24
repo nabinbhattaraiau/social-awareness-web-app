@@ -1,8 +1,3 @@
-/**
- * Comment Model
- * Defines schema for campaign comments (Instagram-like)
- */
-
 import { DataTypes } from 'sequelize';
 import sequelize from '../config/database.js';
 

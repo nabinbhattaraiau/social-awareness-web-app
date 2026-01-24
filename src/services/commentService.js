@@ -1,13 +1,5 @@
-/**
- * Comment Service
- * API calls for comment operations
- */
-
 import { API_BASE_URL } from '../config/api.js';
 
-/**
- * Get all comments for a campaign
- */
 export const fetchCommentsByCampaign = async (campaignId) => {
   try {
     const response = await fetch(
@@ -24,9 +16,6 @@ export const fetchCommentsByCampaign = async (campaignId) => {
   }
 };
 
-/**
- * Create a new comment
- */
 export const createComment = async (campaignId, text, token) => {
   try {
     const response = await fetch(`${API_BASE_URL}/comments`, {
@@ -54,9 +43,6 @@ export const createComment = async (campaignId, text, token) => {
   }
 };
 
-/**
- * Update a comment
- */
 export const updateComment = async (commentId, text, token) => {
   try {
     const response = await fetch(`${API_BASE_URL}/comments/${commentId}`, {
@@ -81,9 +67,6 @@ export const updateComment = async (commentId, text, token) => {
   }
 };
 
-/**
- * Delete a comment
- */
 export const deleteComment = async (commentId, token) => {
   try {
     const response = await fetch(`${API_BASE_URL}/comments/${commentId}`, {

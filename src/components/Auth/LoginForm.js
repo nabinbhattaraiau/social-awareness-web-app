@@ -1,32 +1,69 @@
+/**
+ * LoginForm - Controlled component for user authentication
+ * 
+ * This component demonstrates React best practices:
+ * - Controlled inputs: form values are stored in component state
+ * - Client-side validation: validates email format and password length
+ * - Accessible form design: proper labels and error messaging
+ * - Loading states: disables inputs during submission
+ * 
+ * @param {Object} props - Component props
+ * @param {Function} props.onSubmit - Callback function when form is submitted with {email, password}
+ * @param {boolean} props.isLoading - Whether the login request is in progress
+ * @param {string|null} props.error - Server error message to display
+ */
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../../styles/LoginForm.css';
 
 function LoginForm({ onSubmit, isLoading = false, error = null }) {
   const navigate = useNavigate();
+  
+  // Form state - controlled inputs pattern
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [validationErrors, setValidationErrors] = useState({});
 
+  /**
+   * handleChange - Updates form state when user types in input fields
+   * Clears validation errors on input change for better UX
+   */
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === 'email') setEmail(value);
     else if (name === 'password') setPassword(value);
+    
+    // Clear validation errors when user starts typing
     setValidationErrors({});
   };
 
+  /**
+   * validateForm - Client-side form validation
+   * Checks for required fields and proper email format
+   * 
+   * @returns {boolean} True if form is valid, false otherwise
+   */
   const validateForm = () => {
     const errors = {};
+    
+    // Email validation
     if (!email.trim()) errors.email = 'Email is required';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Please enter a valid email address';
+    
+    // Password validation
     if (!password) errors.password = 'Password is required';
     else if (password.length < 6) errors.password = 'Password must be at least 6 characters';
+    
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
   };
 
+  /**
+   * handleSubmit - Processes form submission
+   * Prevents default form behavior, validates, then calls parent's onSubmit
+   */
   const handleSubmit = (e) => {
-    e.preventDefault();
+    e.preventDefault(); // Prevent page reload
     if (!validateForm()) return;
     onSubmit({ email, password });
   };

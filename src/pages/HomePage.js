@@ -1,16 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 import CampaignList from '../components/Dashboard/CampaignList';
 import CampaignForm from '../components/Dashboard/CampaignForm';
 import { getCampaigns } from '../services/campaignService';
 import '../styles/HomePage.css';
 
 function HomePage() {
-  const navigate = useNavigate();
-  const { user, logout, authToken } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
+  const { user, authToken } = useAuth();
   const [showForm, setShowForm] = useState(false);
   const [campaigns, setCampaigns] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -47,35 +43,9 @@ function HomePage() {
     loadCampaigns();
   }, [authToken]);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
-
   return (
     <div className="page-container">
       <div className="home-page">
-        <nav className="navbar">
-          <div className="navbar-content">
-            <div className="navbar-title">
-              <img src="/logo.svg" alt="Social Awareness" className="app-logo" />
-            </div>
-            <div className="navbar-actions">
-              {user && user.role === 'admin' && (
-                <button onClick={() => navigate('/admin')} className="admin-button">
-                  ⚙️ Admin Panel
-                </button>
-              )}
-              <button onClick={toggleTheme} className="theme-toggle-button" title={isDark ? 'Light Mode' : 'Dark Mode'}>
-                {isDark ? '☀️' : '🌙'}
-              </button>
-              <button onClick={handleLogout} className="logout-button">
-                Logout
-              </button>
-            </div>
-          </div>
-        </nav>
-
         <main className="main-content">
           <div className="welcome-card">
             <h2>Welcome to Social Awareness Management</h2>
@@ -93,11 +63,11 @@ function HomePage() {
               <p>Loading user information...</p>
             )}
 
-            
             <div className="campaigns-section">
               <div className="campaigns-top">
-                <button className="create-campaign-btn" onClick={() => setShowForm(s => !s)}>
-                  {showForm ? 'Cancel' : 'Create Campaign'}
+                <button className="create-campaign-btn btn-with-icon" onClick={() => setShowForm(s => !s)}>
+                  <span className="btn-icon" aria-hidden="true">{showForm ? '✖️' : '➕'}</span>
+                  <span>{showForm ? 'Cancel' : 'Create Campaign'}</span>
                 </button>
               </div>
 
@@ -115,6 +85,9 @@ function HomePage() {
                 isLoading={isLoading}
                 error={error}
                 onCreateClick={() => setShowForm(true)}
+                onCampaignDeleted={(deletedId) => {
+                  setCampaigns((prev) => prev.filter((c) => c.id !== deletedId));
+                }}
               />
             </div>
           </div>

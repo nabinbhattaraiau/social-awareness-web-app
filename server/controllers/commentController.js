@@ -1,15 +1,6 @@
-/**
- * Comment Controller
- * Handles comment operations (create, read, delete)
- */
-
 import { Comment, User } from '../models/index.js';
 import sequelize from '../config/database.js';
 
-/**
- * Get all comments for a campaign with user details
- * GET /api/comments/campaign/:campaignId
- */
 export const getCommentsByCampaign = async (req, res) => {
   try {
     const { campaignId } = req.params;
@@ -40,10 +31,6 @@ export const getCommentsByCampaign = async (req, res) => {
   }
 };
 
-/**
- * Create a new comment
- * POST /api/comments
- */
 export const createComment = async (req, res) => {
   try {
     const { campaignId, text } = req.body;
@@ -69,7 +56,6 @@ export const createComment = async (req, res) => {
       text,
     });
 
-    // Fetch the comment with user details
     const commentWithUser = await Comment.findByPk(comment.id, {
       include: [
         {
@@ -94,10 +80,6 @@ export const createComment = async (req, res) => {
   }
 };
 
-/**
- * Delete a comment
- * DELETE /api/comments/:commentId
- */
 export const deleteComment = async (req, res) => {
   try {
     const { commentId } = req.params;
@@ -112,7 +94,6 @@ export const deleteComment = async (req, res) => {
       });
     }
 
-    // Check if user is the comment owner or admin
     if (comment.userId !== userId && req.user?.role !== 'admin') {
       return res.status(403).json({
         success: false,
@@ -136,10 +117,6 @@ export const deleteComment = async (req, res) => {
   }
 };
 
-/**
- * Update a comment
- * PUT /api/comments/:commentId
- */
 export const updateComment = async (req, res) => {
   try {
     const { commentId } = req.params;
@@ -155,7 +132,6 @@ export const updateComment = async (req, res) => {
       });
     }
 
-    // Check if user is the comment owner
     if (comment.userId !== userId) {
       return res.status(403).json({
         success: false,

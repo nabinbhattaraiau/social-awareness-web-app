@@ -16,9 +16,9 @@ function LoginPage() {
   };
 
   return (
-    <div className="page-container">
+    <main className="page-container" role="main">
       <LoginForm onSubmit={handleLogin} isLoading={isLoading} error={apiError || error} />
-    </div>
+    </main>
   );
 }
 

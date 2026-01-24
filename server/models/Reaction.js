@@ -1,8 +1,3 @@
-/**
- * Reaction Model
- * Defines schema for campaign reactions/likes (Instagram-like: like, love, wow, sad, angry)
- */
-
 import { DataTypes } from 'sequelize';
 import sequelize from '../config/database.js';
 
@@ -31,12 +26,12 @@ const Reaction = sequelize.define(
       },
     },
     reactionType: {
-      type: DataTypes.ENUM('like', 'love', 'wow', 'sad', 'angry'),
+      type: DataTypes.ENUM('like', 'love', 'wow', 'sad', 'angry', 'dislike'),
       allowNull: false,
       defaultValue: 'like',
       validate: {
         isIn: {
-          args: [['like', 'love', 'wow', 'sad', 'angry']],
+          args: [['like', 'love', 'wow', 'sad', 'angry', 'dislike']],
           msg: 'Invalid reaction type',
         },
       },

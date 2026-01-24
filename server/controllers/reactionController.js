@@ -1,20 +1,10 @@
-/**
- * Reaction Controller
- * Handles reaction/like operations (add, remove, get)
- */
-
 import { Reaction, User, Campaign } from '../models/index.js';
 import { Op } from 'sequelize';
 
-/**
- * Get all reactions for a campaign with summary
- * GET /api/reactions/campaign/:campaignId
- */
 export const getReactionsByCampaign = async (req, res) => {
   try {
     const { campaignId } = req.params;
 
-    // Get all reactions
     const reactions = await Reaction.findAll({
       where: { campaignId },
       include: [
@@ -25,13 +15,13 @@ export const getReactionsByCampaign = async (req, res) => {
       ],
     });
 
-    // Count reactions by type
     const reactionCounts = {
       like: 0,
       love: 0,
       wow: 0,
       sad: 0,
       angry: 0,
+      dislike: 0,
       total: 0,
     };
 
@@ -45,7 +35,7 @@ export const getReactionsByCampaign = async (req, res) => {
       data: {
         reactions,
         summary: reactionCounts,
-        userReaction: null, // Will be set if user is authenticated
+        userReaction: null,
       },
     });
   } catch (error) {
@@ -58,10 +48,6 @@ export const getReactionsByCampaign = async (req, res) => {
   }
 };
 
-/**
- * Add or update a reaction
- * POST /api/reactions
- */
 export const addReaction = async (req, res) => {
   try {
     const { campaignId, reactionType } = req.body;
@@ -81,7 +67,6 @@ export const addReaction = async (req, res) => {
       });
     }
 
-    // Check if campaign exists
     const campaign = await Campaign.findByPk(campaignId);
     if (!campaign) {
       return res.status(404).json({
@@ -90,17 +75,14 @@ export const addReaction = async (req, res) => {
       });
     }
 
-    // Check if user already reacted
     let reaction = await Reaction.findOne({
       where: { userId, campaignId },
     });
 
     if (reaction) {
-      // Update existing reaction
       reaction.reactionType = reactionType;
       await reaction.save();
     } else {
-      // Create new reaction
       reaction = await Reaction.create({
         userId,
         campaignId,
@@ -132,10 +114,6 @@ export const addReaction = async (req, res) => {
   }
 };
 
-/**
- * Remove a reaction
- * DELETE /api/reactions/:campaignId
- */
 export const removeReaction = async (req, res) => {
   try {
     const { campaignId } = req.params;
@@ -175,10 +153,6 @@ export const removeReaction = async (req, res) => {
   }
 };
 
-/**
- * Get reaction summary for a campaign
- * GET /api/reactions/summary/:campaignId
- */
 export const getReactionSummary = async (req, res) => {
   try {
     const { campaignId } = req.params;

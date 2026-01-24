@@ -1,8 +1,3 @@
-/**
- * Database Configuration
- * Sets up Sequelize connection to MySQL database
- */
-
 import { Sequelize } from 'sequelize';
 import dotenv from 'dotenv';
 

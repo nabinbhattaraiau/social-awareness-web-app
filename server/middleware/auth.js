@@ -1,13 +1,14 @@
-/**
- * Authentication Middleware
- * Verifies JWT token and attaches user to request
- */
-
 import jwt from 'jsonwebtoken';
 
-export const authMiddleware = (req, res, next) => {
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+  // Fail fast if JWT secret is missing to avoid insecure default tokens
+  throw new Error('JWT_SECRET environment variable is required for authentication');
+}
+
+export const authenticate = (req, res, next) => {
   try {
-    // Get token from Authorization header
     const token = req.headers.authorization?.split(' ')[1];
 
     if (!token) {
@@ -17,8 +18,7 @@ export const authMiddleware = (req, res, next) => {
       });
     }
 
-    // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret_key_here');
+    const decoded = jwt.verify(token, JWT_SECRET);
     req.user = decoded;
     next();
   } catch (error) {
@@ -30,6 +30,8 @@ export const authMiddleware = (req, res, next) => {
   }
 };
 
+export const authMiddleware = authenticate;
+
 export const isAdmin = (req, res, next) => {
   if (!req.user) {
     return res.status(401).json({ success: false, message: 'No user in request' });
@@ -40,13 +42,21 @@ export const isAdmin = (req, res, next) => {
   next();
 };
 
-/**
- * Error handling middleware
- */
+export const authorize = (requiredRole) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({ success: false, message: 'No user in request' });
+    }
+    if (req.user.role !== requiredRole) {
+      return res.status(403).json({ success: false, message: `${requiredRole} access required` });
+    }
+    next();
+  };
+};
+
 export const errorHandler = (err, req, res, next) => {
   console.error('Error:', err);
 
-  // Validation errors
   if (err.name === 'ValidationError') {
     const messages = Object.values(err.errors).map((e) => e.message);
     return res.status(400).json({

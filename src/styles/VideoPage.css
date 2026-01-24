@@ -1,0 +1,41 @@
+.video-page {
+  min-height: 100vh;
+  background: #0b1221;
+}
+
+.video-page-switcher {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 18, 33, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.switch-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e7eb;
+  padding: 10px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+}
+
+.switch-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.switch-btn.active {
+  background: linear-gradient(135deg, #ff4d67, #ff7c93);
+  color: #0b1221;
+  border-color: transparent;
+  box-shadow: 0 12px 30px rgba(255, 77, 103, 0.25);
+}
